@@ -8,7 +8,6 @@ Trains a Linear Regression model to predict future weight based on:
 - Daily calorie intake/deficit
 - Fitness goal
 - Activity level
-
 Predicts weight after 30, 90, and 300 days.
 
 Run this script once to generate model files:
