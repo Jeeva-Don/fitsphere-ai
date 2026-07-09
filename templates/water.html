@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Water Intake - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h2 class="fw-800 mb-1">Water Intake Tracker</h2>
+            <p class="text-muted mb-4">Stay hydrated. Track your daily glasses of water.</p>
+
+            {% set consumed = today.glasses_consumed if today else 0 %}
+            {% set goal = today.goal_glasses if today else 8 %}
+            {% set pct = (consumed / goal * 100) if goal else 0 %}
+
+            <div class="fs-card text-center mb-4">
+                <i class="fa-solid fa-droplet fs-1 mb-2" style="color:var(--fs-primary-dark)"></i>
+                <h2 class="fw-800">{{ consumed }} / {{ goal }} <small class="fs-5">glasses</small></h2>
+                <div class="fs-progress mt-3 mb-4">
+                    <div class="progress-bar" style="width: {{ pct }}%"></div>
+                </div>
+                <form method="POST" class="d-flex gap-2 justify-content-center">
+                    <button type="submit" name="action" value="remove" class="btn btn-fs-outline"><i class="fa-solid fa-minus"></i></button>
+                    <button type="submit" name="action" value="add" class="btn btn-fs px-4"><i class="fa-solid fa-plus me-2"></i>Add Glass</button>
+                </form>
+            </div>
+
+            {% if history %}
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3">Last 7 Days</h6>
+                <table class="table table-borderless mb-0">
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ h.log_date }}</td>
+                        <td class="text-end">{{ h.glasses_consumed }} / {{ h.goal_glasses }} glasses</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

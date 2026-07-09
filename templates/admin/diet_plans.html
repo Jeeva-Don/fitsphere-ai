@@ -1,0 +1,22 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Diet Plans - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Generated Diet Plans</h2>
+<div class="fs-card">
+    <table class="table fs-table">
+        <thead><tr><th>User</th><th>Goal</th><th>Type</th><th>Calories</th><th>Protein</th><th>Generated</th></tr></thead>
+        <tbody>
+        {% for d in diet_plans %}
+            <tr>
+                <td>{{ d.full_name }}</td>
+                <td>{{ d.plan_category }}</td>
+                <td>{{ d.diet_type }}</td>
+                <td>{{ d.total_calories }}</td>
+                <td>{{ d.protein_grams }}g</td>
+                <td>{{ d.generated_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

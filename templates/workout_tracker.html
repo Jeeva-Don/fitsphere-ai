@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}AI Camera Workout Tracker - FitSphere AI{% endblock %}
+{% block extra_css %}
+<style>
+    .session-timer { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem; }
+    .exercise-tally { background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 4px 16px rgba(20,30,60,0.06); margin-bottom: 10px; display:flex; justify-content:space-between; align-items:center; }
+    .camera-permission-msg { background: #fff; border-radius: var(--fs-radius); padding: 40px; text-align: center; }
+    #loadingModel { position:absolute; inset:0; background: rgba(11,19,32,0.9); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:20; border-radius: var(--fs-radius); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <span class="badge bg-soft-primary text-primary-fs px-3 py-2 mb-2"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>AI Pose Detection</span>
+    <h2 class="fw-800 mb-1">Live Camera Workout Tracker</h2>
+    <p class="text-muted mb-4">Pick an exercise, turn on your camera, and let AI count your reps and watch your form in real time.</p>
+
+    <div class="row g-4">
+        <!-- LEFT: Exercise selection + controls -->
+        <div class="col-lg-4 order-2 order-lg-1">
+            <div class="fs-card mb-3">
+                <h6 class="fw-700 mb-3">1. Choose Exercise</h6>
+                <div class="row g-2" id="exerciseGrid">
+                    <div class="col-6">
+                        <div class="exercise-select-btn active" data-exercise="pushup">
+                            <i class="fa-solid fa-person"></i>
+                            <small class="fw-600">Push-Ups</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="exercise-select-btn" data-exercise="squat">
+                            <i class="fa-solid fa-person-walking"></i>
+                            <small class="fw-600">Squats</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="exercise-select-btn" data-exercise="bicep_curl">
+                            <i class="fa-solid fa-dumbbell"></i>
+                            <small class="fw-600">Bicep Curls</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="exercise-select-btn" data-exercise="jumping_jack">
+                            <i class="fa-solid fa-bolt"></i>
+                            <small class="fw-600">Jumping Jacks</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fs-card mb-3">
+                <h6 class="fw-700 mb-3">2. Session Controls</h6>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted small">Session Time</span>
+                    <span class="session-timer" id="sessionTimer">00:00</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button id="startCameraBtn" class="btn btn-fs"><i class="fa-solid fa-camera me-2"></i>Turn On Camera</button>
+                    <button id="endSessionBtn" class="btn btn-fs-outline d-none"><i class="fa-solid fa-flag-checkered me-2"></i>End Session & Get Report</button>
+                </div>
+                <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-circle-info me-1"></i>Your video never leaves your device &mdash; all pose detection runs locally in your browser.</p>
+            </div>
+
+            <div class="fs-card" id="liveTallyCard">
+                <h6 class="fw-700 mb-3">Live Session Tally</h6>
+                <div id="liveTallyList">
+                    <p class="text-muted small mb-0">Start your camera to begin tracking reps.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Camera feed -->
+        <div class="col-lg-8 order-1 order-lg-2">
+            <div class="tracker-video-wrap" id="videoWrap">
+                <video id="inputVideo" playsinline autoplay muted></video>
+                <canvas id="outputCanvas"></canvas>
+
+                <div class="rep-counter-overlay d-none" id="repOverlay">
+                    <div class="rep-num" id="repCount">0</div>
+                    <div class="rep-label" id="repExerciseLabel">Push-Ups</div>
+                </div>
+
+                <div class="form-feedback-overlay d-none" id="formOverlay">Get into position</div>
+
+                <div class="camera-permission-msg" id="cameraPlaceholder">
+                    <i class="fa-solid fa-video fs-1 mb-3" style="color:var(--fs-primary)"></i>
+                    <h5 class="fw-700">Camera is off</h5>
+                    <p class="text-muted">Click "Turn On Camera" and allow browser camera access to start AI rep tracking.</p>
+                </div>
+
+                <div id="loadingModel" class="d-none">
+                    <div class="spinner-border text-light mb-3" role="status"></div>
+                    <p>Loading AI pose model...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MediaPipe Pose (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='js/workout_tracker.js') }}"></script>
+{% endblock %}

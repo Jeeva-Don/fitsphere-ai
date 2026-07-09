@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Membership - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Membership Plans</h2>
+    <p class="text-muted mb-4">Choose a plan that fits your fitness journey.</p>
+
+    <form method="POST">
+        <div class="row g-4 mb-5">
+            {% for plan, price in prices.items() %}
+            <div class="col-md-3 col-6">
+                <div class="fs-card text-center h-100">
+                    <h6 class="text-muted">{{ plan }}</h6>
+                    <h3 class="fw-800 my-2">&#8377;{{ price }}</h3>
+                    <button type="submit" name="plan_type" value="{{ plan }}" class="btn btn-fs-outline w-100 mt-2">Choose</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </form>
+
+    {% if history %}
+    <div class="fs-card">
+        <h6 class="fw-700 mb-3">Membership History</h6>
+        <table class="table fs-table">
+            <thead><tr><th>Plan</th><th>Price</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for m in history %}
+                <tr>
+                    <td>{{ m.plan_type }}</td>
+                    <td>&#8377;{{ m.price }}</td>
+                    <td>{{ m.start_date }}</td>
+                    <td>{{ m.end_date }}</td>
+                    <td><span class="badge {{ 'bg-success' if m.payment_status=='Paid' else 'bg-warning text-dark' }}">{{ m.payment_status }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

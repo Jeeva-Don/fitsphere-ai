@@ -1,0 +1,21 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Workout Sessions - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Camera-Tracked Workout Sessions</h2>
+<div class="fs-card">
+    <table class="table fs-table">
+        <thead><tr><th>User</th><th>Date</th><th>Duration</th><th>Calories</th><th>Form Score</th></tr></thead>
+        <tbody>
+        {% for s in sessions %}
+            <tr>
+                <td>{{ s.full_name }}</td>
+                <td>{{ s.session_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>{{ s.duration_seconds // 60 }}m {{ s.duration_seconds % 60 }}s</td>
+                <td>{{ s.total_calories_burned }} kcal</td>
+                <td><span class="badge {{ 'bg-success' if s.overall_form_score >= 75 else 'bg-warning text-dark' }}">{{ s.overall_form_score }}%</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

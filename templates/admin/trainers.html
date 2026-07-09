@@ -1,0 +1,40 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Manage Trainers - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Manage Trainers</h2>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="fs-card">
+            <h6 class="fw-700 mb-3">Add New Trainer</h6>
+            <form method="POST">
+                <div class="mb-2"><input type="text" name="full_name" class="form-control" placeholder="Full Name" required></div>
+                <div class="mb-2"><input type="text" name="specialization" class="form-control" placeholder="Specialization" required></div>
+                <div class="mb-2"><input type="number" name="experience_years" class="form-control" placeholder="Years of Experience"></div>
+                <div class="mb-2"><input type="text" name="available_timings" class="form-control" placeholder="Available Timings"></div>
+                <div class="mb-2"><input type="text" name="phone" class="form-control" placeholder="Phone"></div>
+                <div class="mb-2"><input type="email" name="email" class="form-control" placeholder="Email"></div>
+                <div class="mb-2"><textarea name="bio" class="form-control" placeholder="Short Bio" rows="2"></textarea></div>
+                <button type="submit" class="btn btn-fs w-100 mt-2">Add Trainer</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="fs-card">
+            <table class="table fs-table">
+                <thead><tr><th>Name</th><th>Specialization</th><th>Experience</th><th>Rating</th></tr></thead>
+                <tbody>
+                {% for t in trainers %}
+                    <tr>
+                        <td>{{ t.full_name }}</td>
+                        <td>{{ t.specialization }}</td>
+                        <td>{{ t.experience_years }} yrs</td>
+                        <td><i class="fa-solid fa-star text-warning"></i> {{ t.rating }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

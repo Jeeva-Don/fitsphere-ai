@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Weight Tracking - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Weight Tracking</h2>
+    <p class="text-muted mb-4">Log your weight and view your progress over time.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fs-card mb-4">
+                <h6 class="fw-700 mb-3">Log Today's Weight</h6>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="log_date" class="form-control" value="{{ today_str }}">
+                    </div>
+                    <button type="submit" class="btn btn-fs w-100">Save Entry</button>
+                </form>
+            </div>
+
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3"><i class="fa-solid fa-robot me-2" style="color:var(--fs-primary-dark)"></i>ML Weight Prediction</h6>
+                <p class="text-muted small">Predict your weight at 30, 90, and 300 days based on your profile and goal.</p>
+                <button id="predictBtn" class="btn btn-fs-outline w-100">Predict My Weight</button>
+                <div id="predictionResult" class="mt-3 d-none">
+                    <div class="row g-2 text-center">
+                        <div class="col-4"><div class="fs-stat-card py-2"><div class="stat-value fs-5" id="pred30">--</div><div class="stat-label">30 Days</div></div></div>
+                        <div class="col-4"><div class="fs-stat-card py-2"><div class="stat-value fs-5" id="pred90">--</div><div class="stat-label">90 Days</div></div></div>
+                        <div class="col-4"><div class="fs-stat-card py-2"><div class="stat-value fs-5" id="pred300">--</div><div class="stat-label">300 Days</div></div></div>
+                    </div>
+                </div>
+                <div id="predictionError" class="text-danger small mt-2 d-none"></div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3">Weight History</h6>
+                {% if history %}
+                <canvas id="weightChart" height="260"></canvas>
+                {% else %}
+                <p class="text-muted">No weight entries yet. Log your first entry to see your progress chart.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if history %}
+<script>
+const labels = {{ history | map(attribute='log_date') | map('string') | list | tojson }};
+const data = {{ history | map(attribute='weight_kg') | map('float') | list | tojson }};
+fsLineChart('weightChart', labels, data, 'Weight (kg)');
+</script>
+{% endif %}
+
+<script>
+document.getElementById('predictBtn').addEventListener('click', async function() {
+    const btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Predicting...';
+    document.getElementById('predictionError').classList.add('d-none');
+    try {
+        const res = await fetch('/api/weight-predict', { method: 'POST' });
+        const data = await res.json();
+        if (res.ok) {
+            document.getElementById('pred30').textContent = data.predicted_30day + ' kg';
+            document.getElementById('pred90').textContent = data.predicted_90day + ' kg';
+            document.getElementById('pred300').textContent = data.predicted_300day + ' kg';
+            document.getElementById('predictionResult').classList.remove('d-none');
+        } else {
+            document.getElementById('predictionError').textContent = data.error || 'Prediction failed.';
+            document.getElementById('predictionError').classList.remove('d-none');
+        }
+    } catch (e) {
+        document.getElementById('predictionError').textContent = 'Something went wrong.';
+        document.getElementById('predictionError').classList.remove('d-none');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Predict My Weight';
+    }
+});
+</script>
+{% endblock %}

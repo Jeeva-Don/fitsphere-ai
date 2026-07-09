@@ -1,0 +1,23 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Manage Memberships - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Manage Memberships</h2>
+<div class="fs-card">
+    <table class="table fs-table">
+        <thead><tr><th>User</th><th>Email</th><th>Plan</th><th>Price</th><th>Start</th><th>End</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for m in memberships %}
+            <tr>
+                <td>{{ m.full_name }}</td>
+                <td>{{ m.email }}</td>
+                <td>{{ m.plan_type }}</td>
+                <td>&#8377;{{ m.price }}</td>
+                <td>{{ m.start_date }}</td>
+                <td>{{ m.end_date }}</td>
+                <td><span class="badge {{ 'bg-success' if m.payment_status=='Paid' else 'bg-warning text-dark' }}">{{ m.payment_status }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

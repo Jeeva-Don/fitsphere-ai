@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid section-pad">
+    <div class="row">
+        <div class="col-lg-2 mb-4">
+            <div class="fs-card p-3">
+                <h6 class="fw-700 mb-3 text-muted small">ADMIN PANEL</h6>
+                <div class="d-grid gap-1">
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_dashboard' else 'btn-light' }}"><i class="fa-solid fa-gauge me-2"></i>Dashboard</a>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_users' else 'btn-light' }}"><i class="fa-solid fa-users me-2"></i>Users</a>
+                    <a href="{{ url_for('admin_trainers') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_trainers' else 'btn-light' }}"><i class="fa-solid fa-user-tie me-2"></i>Trainers</a>
+                    <a href="{{ url_for('admin_memberships') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_memberships' else 'btn-light' }}"><i class="fa-solid fa-id-card me-2"></i>Memberships</a>
+                    <a href="{{ url_for('admin_attendance') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_attendance' else 'btn-light' }}"><i class="fa-solid fa-clipboard-check me-2"></i>Attendance</a>
+                    <a href="{{ url_for('admin_diet_plans') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_diet_plans' else 'btn-light' }}"><i class="fa-solid fa-bowl-food me-2"></i>Diet Plans</a>
+                    <a href="{{ url_for('admin_workout_plans') }}" class="btn btn-sm text-start {{ 'btn-fs' if request.endpoint=='admin_workout_plans' else 'btn-light' }}"><i class="fa-solid fa-dumbbell me-2"></i>Workout Sessions</a>
+                    <hr>
+                    <a href="{{ url_for('admin_logout') }}" class="btn btn-sm text-start text-danger"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-10">
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

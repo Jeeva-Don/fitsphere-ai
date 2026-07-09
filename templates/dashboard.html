@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Welcome back, {{ session.user_name.split(' ')[0] }} 👋</h2>
+    <p class="text-muted mb-4">Here's your fitness snapshot for today.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="fs-stat-card">
+                <div class="stat-icon mb-2"><i class="fa-solid fa-weight-scale"></i></div>
+                <div class="stat-value">{{ current_weight or '--' }} <small style="font-size:1rem">kg</small></div>
+                <div class="stat-label">Current Weight</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fs-stat-card">
+                <div class="stat-icon mb-2"><i class="fa-solid fa-chart-simple"></i></div>
+                <div class="stat-value">{{ bmi or '--' }}</div>
+                <div class="stat-label">BMI &middot; {{ bmi_cat }}</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fs-stat-card">
+                <div class="stat-icon mb-2"><i class="fa-solid fa-fire"></i></div>
+                <div class="stat-value">{{ calorie_data.maintenance or '--' }}</div>
+                <div class="stat-label">Daily Calories</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="fs-stat-card">
+                <div class="stat-icon mb-2"><i class="fa-solid fa-droplet"></i></div>
+                <div class="stat-value">{{ water.glasses_consumed if water else 0 }}/{{ water.goal_glasses if water else 8 }}</div>
+                <div class="stat-label">Water Intake</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="fs-card mb-4">
+                <h5 class="fw-700 mb-3"><i class="fa-solid fa-video me-2" style="color:var(--fs-primary-dark)"></i>Live Camera Workout Tracker</h5>
+                <p class="text-muted">Open your camera and let AI count your reps automatically &mdash; push-ups, squats, bicep curls and more. Get a full performance report when you're done.</p>
+                <a href="{{ url_for('workout_tracker') }}" class="btn btn-fs"><i class="fa-solid fa-play me-2"></i>Start Tracked Workout</a>
+            </div>
+
+            <div class="fs-card">
+                <h5 class="fw-700 mb-3">Membership Status</h5>
+                {% if membership %}
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <span class="badge bg-success-subtle text-success fs-6 mb-1">{{ membership.payment_status }}</span>
+                        <p class="mb-0 fw-600">{{ membership.plan_type }} Plan</p>
+                        <small class="text-muted">Valid until {{ membership.end_date }}</small>
+                    </div>
+                    <a href="{{ url_for('membership') }}" class="btn btn-fs-outline btn-sm">Manage</a>
+                </div>
+                {% else %}
+                <p class="text-muted">You don't have an active membership yet.</p>
+                <a href="{{ url_for('membership') }}" class="btn btn-fs btn-sm">Choose a Plan</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="fs-card mb-4">
+                <h6 class="fw-700 mb-3">Quick Actions</h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('ai_workout') }}" class="btn btn-fs-outline btn-sm text-start"><i class="fa-solid fa-dumbbell me-2"></i>AI Workout Plan</a>
+                    <a href="{{ url_for('diet_plan') }}" class="btn btn-fs-outline btn-sm text-start"><i class="fa-solid fa-bowl-food me-2"></i>AI Diet Plan</a>
+                    <a href="{{ url_for('weight_tracking') }}" class="btn btn-fs-outline btn-sm text-start"><i class="fa-solid fa-chart-line me-2"></i>Log Weight</a>
+                    <a href="{{ url_for('attendance') }}" class="btn btn-fs-outline btn-sm text-start"><i class="fa-solid fa-clipboard-check me-2"></i>Mark Attendance ({{ attendance_count }}/30)</a>
+                </div>
+            </div>
+
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3">Recent Achievements</h6>
+                {% if badges %}
+                <div class="row g-2 text-center">
+                    {% for b in badges %}
+                    <div class="col-6">
+                        <div class="fs-badge fs-badge-{{ b.badge_type|lower }}" style="width:56px;height:56px;font-size:1.2rem;">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <small class="d-block text-muted">{{ b.badge_type }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted small mb-2">No badges yet. Stay consistent to earn your first one!</p>
+                {% endif %}
+                <a href="{{ url_for('achievements') }}" class="small d-block mt-2" style="color:var(--fs-primary-dark)">View all achievements &rarr;</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Attendance Report - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Attendance Report</h2>
+<div class="fs-card">
+    <table class="table fs-table">
+        <thead><tr><th>User</th><th>Date</th><th>Check In</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for a in attendance %}
+            <tr>
+                <td>{{ a.full_name }}</td>
+                <td>{{ a.attendance_date }}</td>
+                <td>{{ a.check_in_time or '--' }}</td>
+                <td><span class="badge {{ 'bg-success' if a.status=='Present' else 'bg-danger' }}">{{ a.status }}</span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

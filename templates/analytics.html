@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Analytics - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Progress Analytics</h2>
+    <p class="text-muted mb-4">Visualize your fitness journey across every metric.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3"><i class="fa-solid fa-weight-scale me-2" style="color:var(--fs-primary-dark)"></i>Weight Trend</h6>
+                {% if weight_data %}
+                <canvas id="weightChart" height="220"></canvas>
+                {% else %}<p class="text-muted">No data yet.</p>{% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3"><i class="fa-solid fa-droplet me-2" style="color:var(--fs-primary-dark)"></i>Water Intake</h6>
+                {% if water_data %}
+                <canvas id="waterChart" height="220"></canvas>
+                {% else %}<p class="text-muted">No data yet.</p>{% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3"><i class="fa-solid fa-clipboard-check me-2" style="color:var(--fs-primary-dark)"></i>Attendance</h6>
+                {% if attendance_data %}
+                <canvas id="attendanceChart" height="220"></canvas>
+                {% else %}<p class="text-muted">No data yet.</p>{% endif %}
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3"><i class="fa-solid fa-video me-2" style="color:var(--fs-primary-dark)"></i>Camera Workout Sessions &mdash; Fitness Score</h6>
+                {% if session_data %}
+                <canvas id="fitnessScoreChart" height="220"></canvas>
+                {% else %}<p class="text-muted">No camera-tracked sessions yet. <a href="{{ url_for('workout_tracker') }}">Start one now</a>.</p>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+{% if weight_data %}
+fsLineChart('weightChart',
+    {{ weight_data | map(attribute='log_date') | list | tojson }},
+    {{ weight_data | map(attribute='weight_kg') | map('float') | list | tojson }},
+    'Weight (kg)');
+{% endif %}
+
+{% if water_data %}
+new Chart(document.getElementById('waterChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ water_data | map(attribute='log_date') | list | tojson }},
+        datasets: [{ label: 'Glasses', data: {{ water_data | map(attribute='glasses_consumed') | list | tojson }}, backgroundColor: '#00e0a4' }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+});
+{% endif %}
+
+{% if attendance_data %}
+new Chart(document.getElementById('attendanceChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ attendance_data | map(attribute='attendance_date') | list | tojson }},
+        datasets: [{
+            label: 'Status',
+            data: {{ attendance_data | map(attribute='status') | map('replace', 'Present', '1') | map('replace', 'Absent', '0') | map('int') | list | tojson }},
+            backgroundColor: '#6c5ce7'
+        }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { max: 1, ticks: { stepSize: 1 } } } }
+});
+{% endif %}
+
+{% if session_data %}
+new Chart(document.getElementById('fitnessScoreChart'), {
+    type: 'line',
+    data: {
+        labels: {{ session_data | map(attribute='session_date') | list | tojson }},
+        datasets: [{
+            label: 'Form Score (%)',
+            data: {{ session_data | map(attribute='overall_form_score') | list | tojson }},
+            borderColor: '#ffb020', backgroundColor: 'rgba(255,176,32,0.12)', fill: true, tension: 0.35
+        }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+});
+{% endif %}
+</script>
+{% endblock %}

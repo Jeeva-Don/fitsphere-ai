@@ -1,0 +1,35 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Admin Dashboard - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Admin Dashboard</h2>
+<div class="row g-4">
+    <div class="col-md-3 col-6">
+        <div class="fs-stat-card">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-value">{{ total_users }}</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="fs-stat-card">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-id-card"></i></div>
+            <div class="stat-value">{{ active_members }}</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="fs-stat-card">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-value">&#8377;{{ revenue }}</div>
+            <div class="stat-label">Total Revenue</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="fs-stat-card">
+            <div class="stat-icon mb-2"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div class="stat-value">{{ today_attendance }}</div>
+            <div class="stat-label">Today's Attendance</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

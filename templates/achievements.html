@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Achievements - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Achievements</h2>
+    <p class="text-muted mb-4">You're on a {{ streak }}-day attendance streak. Keep going!</p>
+
+    <div class="row g-4 text-center">
+        {% set badge_levels = ['Bronze', 'Silver', 'Gold', 'Platinum'] %}
+        {% set earned_types = badges | map(attribute='badge_type') | list %}
+        {% for level in badge_levels %}
+        <div class="col-md-3 col-6">
+            <div class="fs-card">
+                <div class="fs-badge fs-badge-{{ level|lower }} {% if level not in earned_types %}locked{% endif %}">
+                    <i class="fa-solid {{ 'fa-medal' if level in earned_types else 'fa-lock' }}"></i>
+                </div>
+                <h6 class="fw-700 mb-1">{{ level }}</h6>
+                <small class="text-muted">
+                    {% if level == 'Bronze' %}5-day streak
+                    {% elif level == 'Silver' %}14-day streak
+                    {% elif level == 'Gold' %}30-day streak
+                    {% else %}100-day streak{% endif %}
+                </small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if badges %}
+    <div class="fs-card mt-4">
+        <h6 class="fw-700 mb-3">Earned Badges History</h6>
+        <table class="table fs-table">
+            <thead><tr><th>Badge</th><th>Description</th><th>Earned On</th></tr></thead>
+            <tbody>
+            {% for b in badges %}
+                <tr><td>{{ b.badge_type }}</td><td>{{ b.description }}</td><td>{{ b.earned_date }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

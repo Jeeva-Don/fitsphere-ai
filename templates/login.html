@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login - FitSphere AI{% endblock %}
+{% block content %}
+<div class="fs-auth-wrap">
+    <div class="fs-auth-card">
+        <div class="text-center mb-4">
+            <i class="fa-solid fa-bolt fs-3" style="color:var(--fs-primary)"></i>
+            <h3 class="fw-800 mt-2">Welcome Back</h3>
+            <p class="text-muted">Login to continue your fitness journey</p>
+        </div>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="d-flex justify-content-end mb-3">
+                <a href="{{ url_for('forgot_password') }}" class="small text-decoration-none" style="color:var(--fs-primary-dark)">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-fs w-100">Login</button>
+        </form>
+        <p class="text-center mt-4 mb-0 text-muted">Don't have an account? <a href="{{ url_for('register') }}" style="color:var(--fs-primary-dark)">Sign up</a></p>
+    </div>
+</div>
+{% endblock %}

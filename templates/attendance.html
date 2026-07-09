@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Attendance - FitSphere AI{% endblock %}
+{% block content %}
+<div class="container section-pad">
+    <h2 class="fw-800 mb-1">Attendance</h2>
+    <p class="text-muted mb-4">Mark your daily gym attendance and view your history.</p>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="fs-card text-center">
+                <div class="stat-value fs-1">{{ monthly_count }}</div>
+                <div class="stat-label mb-3">Days Present (Last 30 Days)</div>
+                {% if today_marked %}
+                <span class="badge bg-success-subtle text-success px-3 py-2">Already marked today</span>
+                {% else %}
+                <form method="POST">
+                    <button type="submit" class="btn btn-fs w-100"><i class="fa-solid fa-check me-2"></i>Mark Today's Attendance</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="fs-card">
+                <h6 class="fw-700 mb-3">Attendance History</h6>
+                {% if history %}
+                <table class="table fs-table">
+                    <thead><tr><th>Date</th><th>Check In</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for a in history %}
+                        <tr>
+                            <td>{{ a.attendance_date }}</td>
+                            <td>{{ a.check_in_time or '--' }}</td>
+                            <td><span class="badge {{ 'bg-success' if a.status=='Present' else 'bg-danger' }}">{{ a.status }}</span></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">No attendance records yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

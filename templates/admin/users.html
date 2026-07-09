@@ -1,0 +1,23 @@
+{% extends "admin/admin_base.html" %}
+{% block title %}Manage Users - FitSphere AI{% endblock %}
+{% block admin_content %}
+<h2 class="fw-800 mb-4">Manage Users</h2>
+<div class="fs-card">
+    <table class="table fs-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>Gender</th><th>Weight</th><th>Goal</th><th>Joined</th></tr></thead>
+        <tbody>
+        {% for u in users %}
+            <tr>
+                <td>{{ u.full_name }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.age or '--' }}</td>
+                <td>{{ u.gender or '--' }}</td>
+                <td>{{ u.weight_kg or '--' }} kg</td>
+                <td>{{ u.fitness_goal or '--' }}</td>
+                <td>{{ u.created_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

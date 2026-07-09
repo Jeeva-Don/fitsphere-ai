@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FitSphere AI{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fs-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand fs-brand" href="{{ url_for('index') }}">
+            <i class="fa-solid fa-bolt"></i> FitSphere <span>AI</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+            {% if session.user_id %}
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Tools</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('bmi_calculator') }}"><i class="fa-solid fa-weight-scale me-2"></i>BMI Calculator</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('calories_calculator') }}"><i class="fa-solid fa-fire me-2"></i>Calorie Calculator</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('water_tracker') }}"><i class="fa-solid fa-droplet me-2"></i>Water Intake</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('weight_tracking') }}"><i class="fa-solid fa-chart-line me-2"></i>Weight Tracking</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">AI Coach</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('ai_workout') }}"><i class="fa-solid fa-dumbbell me-2"></i>AI Workout Plan</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('diet_plan') }}"><i class="fa-solid fa-bowl-food me-2"></i>AI Diet Plan</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('workout_tracker') }}"><i class="fa-solid fa-video me-2"></i>Live Camera Tracker</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('workout_session_history') }}"><i class="fa-solid fa-clock-rotate-left me-2"></i>Session History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Gym</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('programs', program_type='30-day') }}"><i class="fa-solid fa-calendar-days me-2"></i>30-Day Plan</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('programs', program_type='90-day') }}"><i class="fa-solid fa-calendar-week me-2"></i>90-Day Plan</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('programs', program_type='300-day') }}"><i class="fa-solid fa-calendar me-2"></i>300-Day Journey</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ url_for('membership') }}"><i class="fa-solid fa-id-card me-2"></i>Membership</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('trainers') }}"><i class="fa-solid fa-user-tie me-2"></i>Trainers</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('attendance') }}"><i class="fa-solid fa-clipboard-check me-2"></i>Attendance</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('analytics') }}">Analytics</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('achievements') }}">Achievements</a></li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user fs-4 me-2"></i> {{ session.user_name }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('profile') }}"><i class="fa-solid fa-user-pen me-2"></i>My Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+            {% else %}
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+                <li class="nav-item"><a class="btn fs-btn-primary ms-2" href="{{ url_for('register') }}">Get Started</a></li>
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category=='danger' else category }} alert-dismissible fade show fs-alert" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="fs-footer mt-5">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5 class="fs-brand mb-3"><i class="fa-solid fa-bolt"></i> FitSphere <span>AI</span></h5>
+                <p class="text-muted">Intelligent fitness coaching and gym management platform powered by AI &mdash; track, train, and transform.</p>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h6 class="footer-heading">Platform</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('register') }}">Sign Up</a></li>
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6 class="footer-heading">Features</h6>
+                <ul class="list-unstyled footer-links">
+                    <li>AI Workout Plans</li>
+                    <li>Live Camera Rep Tracker</li>
+                    <li>Diet Recommendations</li>
+                    <li>Weight Prediction (ML)</li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-4">
+                <h6 class="footer-heading">Contact</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><i class="fa-solid fa-envelope me-2"></i>support@fitsphere.ai</li>
+                    <li><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <p class="text-center text-muted mb-0 small">&copy; 2026 FitSphere AI. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

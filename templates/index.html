@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}FitSphere AI - Intelligent Fitness Coaching Platform{% endblock %}
+{% block content %}
+
+<section class="fs-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="fs-hero-badge"><i class="fa-solid fa-sparkles"></i> AI-Powered Fitness Coaching</span>
+                <h1>Train smarter with <span style="color:var(--fs-primary)">FitSphere AI</span></h1>
+                <p class="lead mt-3">Personalized workouts, AI diet plans, ML-based weight prediction, and a live camera-powered rep counter that watches your form and tracks every push-up, squat, and rep &mdash; all in one platform.</p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a href="{{ url_for('register') }}" class="btn btn-fs btn-lg"><i class="fa-solid fa-rocket me-2"></i>Start Free</a>
+                    <a href="{{ url_for('login') }}" class="btn btn-fs-outline btn-lg">Login</a>
+                </div>
+                <div class="d-flex gap-4 mt-5 flex-wrap">
+                    <div><span class="fw-800 fs-4">10K+</span><br><small class="text-muted" style="color:#8a93a6 !important">Active Members</small></div>
+                    <div><span class="fw-800 fs-4">50+</span><br><small class="text-muted" style="color:#8a93a6 !important">Certified Trainers</small></div>
+                    <div><span class="fw-800 fs-4">98%</span><br><small class="text-muted" style="color:#8a93a6 !important">Goal Success Rate</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-800">Everything you need to reach your goals</h2>
+            <p class="text-muted">One platform. AI-driven coaching across every part of your fitness journey.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-video"></i></div>
+                    <h5 class="fw-700">Live Camera Rep Tracker</h5>
+                    <p class="text-muted mb-0">Turn on your camera and let AI count your push-ups, squats, and more in real time, then get a full session report.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h5 class="fw-700">AI Workout & Diet Plans</h5>
+                    <p class="text-muted mb-0">Personalized recommendations based on your age, weight, and fitness goal &mdash; updated as you progress.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h5 class="fw-700">ML Weight Prediction</h5>
+                    <p class="text-muted mb-0">Machine learning forecasts your weight at 30, 90, and 300 days based on your current trajectory.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <h5 class="fw-700">Membership & Trainers</h5>
+                    <p class="text-muted mb-0">Manage your plan, book sessions, and connect with certified trainers across every specialization.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <h5 class="fw-700">Achievements & Streaks</h5>
+                    <p class="text-muted mb-0">Earn Bronze to Platinum badges as you build consistency with attendance and workout streaks.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="fs-card h-100">
+                    <div class="fs-feature-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <h5 class="fw-700">Attendance & Analytics</h5>
+                    <p class="text-muted mb-0">Track your gym visits and visualize weight, water, attendance, and workout trends over time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-pad bg-soft-primary">
+    <div class="container text-center">
+        <h2 class="fw-800 mb-3">Ready to transform with AI?</h2>
+        <p class="text-muted mb-4">Join FitSphere AI today and let your camera be your personal rep-counting coach.</p>
+        <a href="{{ url_for('register') }}" class="btn btn-fs btn-lg px-5">Create Free Account</a>
+    </div>
+</section>
+
+{% endblock %}
